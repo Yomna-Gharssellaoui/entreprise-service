@@ -1,0 +1,98 @@
+<section class="employees">
+  <article class="panel">
+    <header>
+      <div>
+        <p class="eyebrow">Gestion des employés</p>
+        <h2>Annuaire</h2>
+      </div>
+      <button type="button" (click)="resetForm()" [disabled]="!editingId()">Nouveau</button>
+    </header>
+
+    <div class="content" *ngIf="employees().length; else empty">
+      <table>
+        <thead>
+          <tr>
+            <th>Nom</th>
+            <th>Email</th>
+            <th>Rôle</th>
+            <th>Statut</th>
+            <th class="actions" *ngIf="canEdit()"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let employee of employees()">
+            <td>{{ employee.firstName }} {{ employee.lastName }}</td>
+            <td>{{ employee.email }}</td>
+            <td>{{ employee.role | roleLabel }}</td>
+            <td>
+              <span class="status" [class.inactive]="!employee.isActive">
+                {{ employee.isActive ? 'Actif' : 'Inactif' }}
+              </span>
+            </td>
+            <td class="actions" *ngIf="canEdit()">
+              <button type="button" (click)="generateToken(employee)">Token</button>
+              <button type="button" (click)="edit(employee)">Modifier</button>
+              <button type="button" class="danger" (click)="remove(employee)">Supprimer</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <ng-template #empty>
+      <p class="empty">Aucun employé enregistré.</p>
+    </ng-template>
+  </article>
+
+  <article class="panel form-panel" *ngIf="canEdit()">
+    <header>
+      <div>
+        <p class="eyebrow">Formulaire</p>
+        <h2>{{ editingId() ? 'Modifier' : 'Ajouter' }} un employé</h2>
+      </div>
+    </header>
+
+    <form [formGroup]="form" (ngSubmit)="save()">
+      <div class="grid">
+        <label>
+          Prénom
+          <input type="text" formControlName="firstName" />
+        </label>
+        <label>
+          Nom
+          <input type="text" formControlName="lastName" />
+        </label>
+        <label>
+          Email
+          <input type="email" formControlName="email" />
+        </label>
+        <label>
+          Rôle
+          <select formControlName="role">
+            <option *ngFor="let role of roles" [value]="role">{{ role | roleLabel }}</option>
+          </select>
+        </label>
+        <label class="checkbox">
+          <input type="checkbox" formControlName="isActive" /> Actif
+        </label>
+      </div>
+      <div class="form-actions">
+        <button type="submit" [disabled]="form.invalid">Enregistrer</button>
+      </div>
+    </form>
+
+    <section class="token-preview" *ngIf="canEdit() && issuedToken() as token">
+      <div>
+        <p class="eyebrow">Dernier token</p>
+        <h3>{{ token.employeeName }}</h3>
+        <p class="token-expiry" *ngIf="token.expiresAt; else noExpiry">Expire le {{ token.expiresAt | date: 'short' }}</p>
+        <ng-template #noExpiry>
+          <p class="token-expiry">N'expire pas</p>
+        </ng-template>
+      </div>
+      <div class="token-string">
+        <span>{{ token.token }}</span>
+        <button type="button" (click)="copyToken(token.token)">Copier</button>
+      </div>
+    </section>
+  </article>
+</section>

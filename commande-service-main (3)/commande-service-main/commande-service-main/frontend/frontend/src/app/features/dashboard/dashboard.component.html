@@ -1,0 +1,60 @@
+<section class="dashboard" [class.loading]="loading()">
+  <div class="cards">
+    <article>
+      <p>Employés actifs</p>
+      <h2>{{ stats().employees ?? '—' }}</h2>
+    </article>
+    <article>
+      <p>Managers</p>
+      <h2>{{ stats().managers ?? '—' }}</h2>
+    </article>
+    <article>
+      <p>Équipes</p>
+      <h2>{{ stats().teams }}</h2>
+    </article>
+    <article>
+      <p>Affectations</p>
+      <h2>{{ stats().assignments }}</h2>
+    </article>
+  </div>
+
+  <div class="panel">
+    <header>
+      <div>
+        <p class="eyebrow">Dernières affectations</p>
+        <h3>Activité récente</h3>
+      </div>
+      <button type="button" (click)="refresh()">Actualiser</button>
+    </header>
+
+    <table *ngIf="recentAssignments().length; else emptyState">
+      <thead>
+        <tr>
+          <th>Employé</th>
+          <th>Équipe</th>
+          <th>Responsabilité</th>
+          <th>Allocation</th>
+          <th>Début</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let assignment of recentAssignments()">
+          <td>
+            {{ assignment.employee?.firstName }} {{ assignment.employee?.lastName }}<br />
+            <small>{{ assignment.employee?.role | roleLabel }}</small>
+          </td>
+          <td>{{ assignment.team?.name }}</td>
+          <td>{{ assignment.responsibility || '—' }}</td>
+          <td>{{ assignment.allocation ? (assignment.allocation * 100 | number : '1.0-0') + '%' : '—' }}</td>
+          <td>{{ assignment.startDate ? (assignment.startDate | date : 'dd/MM') : '—' }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <ng-template #emptyState>
+      <div class="empty">
+        <p>Aucune affectation enregistrée pour le moment.</p>
+      </div>
+    </ng-template>
+  </div>
+</section>

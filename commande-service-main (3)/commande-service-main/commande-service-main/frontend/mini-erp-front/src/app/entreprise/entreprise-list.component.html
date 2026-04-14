@@ -1,0 +1,148 @@
+<div class="entreprise-container">
+  <!-- Header Section -->
+  <div class="header-section">
+    <div class="header-content">
+      <div class="header-title">
+        <h1>Enterprise Management</h1>
+        <p class="subtitle">Manage your organizations and business units</p>
+      </div>
+      <button class="btn-primary btn-create" (click)="openCreateForm()">
+        <span class="btn-icon">+</span>
+        <span>New Enterprise</span>
+      </button>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-section">
+      <div class="search-container">
+        <input
+          type="text"
+          class="search-input"
+          placeholder="Search by name, email, or sector..."
+          [(ngModel)]="searchTerm"
+          (input)="currentPage = 1"
+        />
+        <span class="search-icon">🔍</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="error" class="alert alert-error">
+    <span class="alert-icon">⚠️</span>
+    <span class="alert-text">{{ error }}</span>
+    <button class="alert-close" (click)="clearError()">×</button>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading-container">
+    <div class="spinner"></div>
+    <p>Loading enterprises...</p>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!loading && entreprises.length === 0" class="empty-state">
+    <div class="empty-icon">📋</div>
+    <h3>No enterprises yet</h3>
+    <p>Create your first enterprise to get started</p>
+    <button class="btn-primary" (click)="openCreateForm()">
+      Create Enterprise
+    </button>
+  </div>
+
+  <!-- Table Section -->
+  <div *ngIf="!loading && entreprises.length > 0" class="table-wrapper">
+    <table class="entreprises-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Company Name</th>
+          <th>Email</th>
+          <th>Sector</th>
+          <th>Tenant ID</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let entreprise of filteredEntreprises; let i = index" [class.inactive]="!entreprise.active">
+          <td class="col-id">{{ (currentPage - 1) * itemsPerPage + i + 1 }}</td>
+          <td class="col-name">
+            <span class="name-badge">{{ entreprise.nom }}</span>
+          </td>
+          <td class="col-email">
+            <a [href]="'mailto:' + entreprise.email" class="email-link">
+              {{ entreprise.email }}
+            </a>
+          </td>
+          <td class="col-sector">
+            <span class="sector-tag">{{ entreprise.secteurActivite || 'N/A' }}</span>
+          </td>
+          <td class="col-tenant">
+            <span class="tenant-id">{{ entreprise.tenantId }}</span>
+          </td>
+          <td class="col-status">
+            <button
+              class="status-toggle"
+              [class.active]="entreprise.active"
+              (click)="toggleActiveStatus(entreprise)"
+              [title]="entreprise.active ? 'Click to deactivate' : 'Click to activate'"
+            >
+              <span class="status-dot"></span>
+              {{ entreprise.active ? 'Active' : 'Inactive' }}
+            </button>
+          </td>
+          <td class="col-actions">
+            <button
+              class="btn-action btn-edit"
+              (click)="openEditForm(entreprise)"
+              title="Edit"
+            >
+              ✏️
+            </button>
+            <button
+              class="btn-action btn-delete"
+              (click)="deleteEntreprise(entreprise)"
+              title="Delete"
+            >
+              🗑️
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Pagination -->
+    <div class="pagination-section">
+      <div class="pagination-info">
+        Page <strong>{{ currentPage }}</strong> of <strong>{{ totalPages }}</strong>
+        • Showing <strong>{{ filteredEntreprises.length }}</strong> of <strong>{{ entreprises.length }}</strong> results
+      </div>
+      <div class="pagination-controls">
+        <button
+          class="btn-pagination"
+          (click)="previousPage()"
+          [disabled]="currentPage === 1"
+        >
+          ← Previous
+        </button>
+        <button
+          class="btn-pagination"
+          (click)="nextPage()"
+          [disabled]="currentPage >= totalPages"
+        >
+          Next →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Form Modal -->
+  <app-entreprise-form
+    *ngIf="showForm"
+    [entreprise]="selectedEntreprise"
+    [isEditMode]="isEditMode"
+    (onSubmit)="onFormSubmit($event)"
+    (onCancel)="closeForm()"
+  ></app-entreprise-form>
+</div>

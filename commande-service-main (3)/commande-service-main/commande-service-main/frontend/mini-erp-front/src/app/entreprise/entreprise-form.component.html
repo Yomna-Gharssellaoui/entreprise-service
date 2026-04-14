@@ -1,0 +1,137 @@
+<div class="form-overlay">
+  <div class="form-modal">
+    <!-- Modal Header -->
+    <div class="modal-header">
+      <h2 class="modal-title">
+        {{ isEditMode ? 'Edit Enterprise' : 'Create New Enterprise' }}
+      </h2>
+      <button class="modal-close" (click)="cancel()">×</button>
+    </div>
+
+    <!-- Modal Body -->
+    <form [formGroup]="form" (ngSubmit)="submit()" class="form-body">
+      <div class="form-grid">
+        <!-- Company Name Field -->
+        <div class="form-group full-width">
+          <label for="nom" class="form-label">
+            Company Name
+            <span class="required">*</span>
+          </label>
+          <input
+            type="text"
+            id="nom"
+            formControlName="nom"
+            class="form-input"
+            [class.error]="hasError('nom', 'required') || hasError('nom', 'minlength')"
+            placeholder="Enter company name"
+          />
+          <span *ngIf="hasError('nom', 'required')" class="error-message">
+            {{ getErrorMessage('nom') }}
+          </span>
+          <span *ngIf="hasError('nom', 'minlength')" class="error-message">
+            {{ getErrorMessage('nom') }}
+          </span>
+        </div>
+
+        <!-- Email Field -->
+        <div class="form-group">
+          <label for="email" class="form-label">
+            Email Address
+            <span class="required">*</span>
+          </label>
+          <input
+            type="email"
+            id="email"
+            formControlName="email"
+            class="form-input"
+            [class.error]="hasError('email', 'required') || hasError('email', 'email')"
+            placeholder="company@example.com"
+          />
+          <span *ngIf="hasError('email', 'required')" class="error-message">
+            {{ getErrorMessage('email') }}
+          </span>
+          <span *ngIf="hasError('email', 'email')" class="error-message">
+            {{ getErrorMessage('email') }}
+          </span>
+        </div>
+
+        <!-- Phone Field -->
+        <div class="form-group">
+          <label for="telephone" class="form-label">
+            Phone Number
+          </label>
+          <input
+            type="tel"
+            id="telephone"
+            formControlName="telephone"
+            class="form-input"
+            [class.error]="hasError('telephone', 'pattern')"
+            placeholder="+1 (555) 123-4567"
+          />
+          <span *ngIf="hasError('telephone', 'pattern')" class="error-message">
+            {{ getErrorMessage('telephone') }}
+          </span>
+        </div>
+
+        <!-- Address Field -->
+        <div class="form-group full-width">
+          <label for="adresse" class="form-label">
+            Address
+          </label>
+          <textarea
+            id="adresse"
+            formControlName="adresse"
+            class="form-input form-textarea"
+            placeholder="Street address, city, state, zip"
+            rows="2"
+          ></textarea>
+        </div>
+
+        <!-- Activity Sector Field -->
+        <div class="form-group">
+          <label for="secteurActivite" class="form-label">
+            Activity Sector
+          </label>
+          <select
+            id="secteurActivite"
+            formControlName="secteurActivite"
+            class="form-input form-select"
+          >
+            <option value="">Select a sector...</option>
+            <option *ngFor="let secteur of secteurs" [value]="secteur">
+              {{ secteur }}
+            </option>
+          </select>
+        </div>
+
+       
+        <!-- Active Status Field -->
+        <div class="form-group checkbox-group">
+          <label class="checkbox-label">
+            <input
+              type="checkbox"
+              formControlName="active"
+              class="form-checkbox"
+            />
+            <span class="checkbox-text">Active</span>
+          </label>
+          <span class="form-hint">Enable or disable this enterprise</span>
+        </div>
+      </div>
+
+      <!-- Form Actions -->
+      <div class="form-actions">
+        <button type="button" class="btn-secondary" (click)="cancel()">
+          Cancel
+        </button>
+        <button
+          type="submit"
+          class="btn-primary"
+          [disabled]="form.invalid"
+        >
+          {{ isEditMode ? 'Update Enterprise' : 'Create Enterprise' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

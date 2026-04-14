@@ -1,0 +1,13 @@
+<section class="notification-stack">
+  <article
+    class="notification"
+    *ngFor="let message of messages(); trackBy: trackById"
+    [attr.data-level]="message.level"
+  >
+    <div class="meta">
+      <span class="marker"></span>
+      <p>{{ message.text }}</p>
+    </div>
+    <button type="button" (click)="dismiss(message.id)">×</button>
+  </article>
+</section>

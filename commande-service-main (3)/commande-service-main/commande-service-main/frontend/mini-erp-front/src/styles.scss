@@ -1,0 +1,237 @@
+/* Premium Palette & Variables */
+:root {
+  --brand-primary: #3b82f6; /* Vibrant Blue */
+  --brand-secondary: #8b5cf6; /* Vibrant Purple */
+  --brand-gradient: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary));
+  --brand-bg: #f8fafc;
+  --brand-surface: rgba(255, 255, 255, 0.85); /* Glass surface */
+  --brand-surface-solid: #ffffff;
+  --brand-muted: #e2e8f0;
+  --brand-text: #0f172a;
+  --brand-text-muted: #64748b;
+  --sidebar-bg: #0f172a; /* Deep elegant dark */
+  --sidebar-text: #f8fafc;
+  --sidebar-width: 260px;
+  --animation-speed: 0.25s;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  background: var(--brand-bg);
+  background-image: radial-gradient(circle at top right, rgba(59, 130, 246, 0.05), transparent 40%),
+                    radial-gradient(circle at bottom left, rgba(139, 92, 246, 0.05), transparent 40%);
+  background-attachment: fixed;
+  color: var(--brand-text);
+  font-family: 'Outfit', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Layout Grid Shell */
+.app-shell {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  grid-template-rows: 64px 1fr;
+  grid-template-areas:
+    "sidebar navbar"
+    "sidebar content";
+  min-height: 100vh;
+}
+
+/* Glassmorphic Navbar */
+.app-navbar {
+  grid-area: navbar;
+  position: fixed;
+  top: 0; left: var(--sidebar-width); right: 0;
+  height: 64px;
+  z-index: 999;
+  background: var(--brand-surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.6);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -2px rgba(0, 0, 0, 0.02);
+  display: flex;
+  align-items: center;
+  padding: 0 2rem;
+  transition: all var(--animation-speed) ease;
+}
+
+/* Premium Sidebar */
+.app-sidebar {
+  grid-area: sidebar;
+  background: var(--sidebar-bg);
+  position: fixed;
+  top: 0; left: 0;
+  width: var(--sidebar-width);
+  height: 100vh;
+  z-index: 1000;
+  overflow-y: auto;
+  padding: 1.5rem;
+  color: var(--sidebar-text);
+  box-shadow: 4px 0 15px rgba(0,0,0,0.05);
+}
+
+.app-sidebar .sidebar-brand {
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: -0.5px;
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 2rem;
+}
+
+/* Content Area */
+.app-content {
+  grid-area: content;
+  margin-top: 64px;
+  margin-left: var(--sidebar-width);
+  padding: 2rem;
+  min-height: calc(100vh - 64px);
+}
+
+/* Micro-animations & Elevated Cards */
+.card {
+  border: none !important;
+  border-radius: 1rem !important;
+  background: var(--brand-surface-solid) !important;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.03), 0 2px 4px -2px rgba(0,0,0,0.03) !important;
+  transition: transform var(--animation-speed) ease, box-shadow var(--animation-speed) ease !important;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 15px -3px rgba(0,0,0,0.06), 0 4px 6px -4px rgba(0,0,0,0.03) !important;
+}
+
+.card-stat {
+  border: none;
+  border-radius: 1rem;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.03);
+  transition: all var(--animation-speed) ease;
+}
+.card-elevated {
+  border: none;
+  border-radius: 1rem;
+  box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+}
+
+/* Vibrant Buttons */
+.btn-brand {
+  background: var(--brand-gradient);
+  border: none;
+  color: white;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  padding: 0.5rem 1.25rem;
+  box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.3);
+  transition: all var(--animation-speed) ease;
+}
+
+.btn-brand:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px -2px rgba(59, 130, 246, 0.4);
+  color: white;
+}
+
+.btn-brand:active {
+  transform: translateY(0);
+}
+
+/* Navigation Links */
+.nav-link {
+  color: #94a3b8 !important;
+  font-weight: 500;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.5rem;
+  transition: all var(--animation-speed) ease;
+}
+
+.nav-link:hover {
+  color: white !important;
+  background-color: rgba(255, 255, 255, 0.05);
+  transform: translateX(4px);
+}
+
+.nav-link.active {
+  background: var(--brand-gradient) !important;
+  color: white !important;
+  box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3);
+}
+
+/* Modern Tables */
+.table-modern {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 0.5rem;
+}
+
+.table-modern th {
+  background: transparent;
+  color: var(--brand-text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  padding: 1rem;
+  border: none;
+}
+
+.table-modern tbody tr {
+  background: var(--brand-surface-solid);
+  box-shadow: 0 2px 4px -1px rgba(0,0,0,0.02);
+  border-radius: 0.75rem;
+  transition: transform var(--animation-speed) ease;
+}
+
+.table-modern tbody tr:hover {
+  transform: translateY(-1px) scale(1.005);
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.04);
+}
+
+.table-modern td {
+  padding: 1rem;
+  border: none;
+  vertical-align: middle;
+}
+
+.table-modern td:first-child {
+  border-top-left-radius: 0.75rem;
+  border-bottom-left-radius: 0.75rem;
+}
+
+.table-modern td:last-child {
+  border-top-right-radius: 0.75rem;
+  border-bottom-right-radius: 0.75rem;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .app-shell { grid-template-columns: 0 1fr; }
+  .app-sidebar { width: 0; padding: 0; overflow: hidden; }
+  .app-navbar { left: 0; }
+  .app-content { margin-left: 0; }
+}
+
+/* Inputs & Forms */
+.form-control, .form-select {
+  border-radius: 0.5rem;
+  border: 1px solid var(--brand-muted);
+  padding: 0.6rem 1rem;
+  transition: all var(--animation-speed) ease;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+/* Badges */
+.badge-soft {
+  background-color: rgba(59, 130, 246, 0.1);
+  color: var(--brand-primary);
+  padding: 0.4em 0.8em;
+  border-radius: 2rem;
+  font-weight: 600;
+}

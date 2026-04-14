@@ -1,0 +1,9 @@
+<div class="nf">
+  <h1>404</h1>
+  <p>Page introuvable.</p>
+
+  <a *ngIf="isAdmin; else publicHome" routerLink="/dashboard">Retour au dashboard</a>
+  <ng-template #publicHome>
+    <a routerLink="/home">Retour à l'accueil</a>
+  </ng-template>
+</div>

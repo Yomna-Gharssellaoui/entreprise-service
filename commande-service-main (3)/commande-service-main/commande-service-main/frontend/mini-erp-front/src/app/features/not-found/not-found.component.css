@@ -1,0 +1,17 @@
+.nf {
+  padding: 24px;
+  text-align: center;
+}
+
+.nf h1 {
+  font-size: 64px;
+  margin: 0;
+}
+
+.nf p {
+  margin: 8px 0 16px;
+}
+
+.nf a {
+  text-decoration: underline;
+}

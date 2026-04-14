@@ -1,0 +1,66 @@
+server:
+  port: ${PORT:3001}
+  servlet:
+    context-path: /api/team-management
+
+spring:
+  main:
+    allow-bean-definition-overriding: true
+  application:
+    name: team-management-service
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:mini_erp_team}
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: ${DB_LOGGING:false}
+    properties:
+      hibernate:
+        format_sql: true
+        type:
+          preferred_uuid_jdbc_type: CHAR
+    open-in-view: false
+  jackson:
+    serialization:
+      WRITE_DATES_AS_TIMESTAMPS: false
+  mail:
+    host: ${MAIL_HOST:}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USER:}
+    password: ${MAIL_PASSWORD:}
+    # To enable SMTP, set env vars or a local .env (see .env.example):
+    # MAIL_HOST=smtp.gmail.com
+    # MAIL_PORT=587
+    # MAIL_USER=your-email@gmail.com
+    # MAIL_PASSWORD=your-app-password
+    # MAIL_FROM=your-email@gmail.com
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${KEYCLOAK_PUBLIC_URL:http://localhost:8180/realms/JobBoardKeycloack}
+          jwk-set-uri: ${KEYCLOAK_INTERNAL_URL:http://localhost:8180/realms/JobBoardKeycloack}/protocol/openid-connect/certs
+app:
+
+  user-service:
+    base-url: ${USER_SERVICE_URL:http://localhost:3000}
+  entreprise-service:
+    base-url: ${ENTREPRISE_SERVICE_URL:http://localhost:8082}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_SERVER_URL:http://localhost:8761/eureka/}
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: true

@@ -1,0 +1,19 @@
+<section class="login">
+  <article>
+    <h1>Se connecter</h1>
+    <p>Collez un JWT valide contenant les claims <code>tenantId</code>, <code>sub</code> et <code>role</code>.</p>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" (input)="preview()">
+      <label>
+        Token JWT
+        <textarea rows="6" formControlName="token"></textarea>
+      </label>
+      <button type="submit" [disabled]="form.invalid">Continuer</button>
+    </form>
+
+    <section class="preview" *ngIf="decodedPayload() as payload">
+      <h2>Payload</h2>
+      <pre>{{ payload | json }}</pre>
+    </section>
+  </article>
+</section>

@@ -1,0 +1,81 @@
+:host {
+  pointer-events: none;
+}
+
+.notification-stack {
+  position: fixed;
+  top: 1.5rem;
+  right: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  z-index: 1000;
+}
+
+.notification {
+  min-width: 260px;
+  max-width: 340px;
+  padding: 0.9rem 1rem;
+  border-radius: 1rem;
+  background: rgba(20, 24, 40, 0.9);
+  color: #f7f5ff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 15px 40px rgba(10, 5, 35, 0.25);
+  pointer-events: auto;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.notification .meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.notification .marker {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: #8b5cf6;
+  flex-shrink: 0;
+}
+
+.notification[data-level='success'] .marker {
+  background: #22c55e;
+}
+
+.notification[data-level='warning'] .marker {
+  background: #f97316;
+}
+
+.notification[data-level='error'] .marker {
+  background: #ef4444;
+}
+
+.notification button {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 0;
+}
+
+.notification p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 600px) {
+  .notification-stack {
+    left: 1rem;
+    right: 1rem;
+  }
+
+  .notification {
+    width: 100%;
+  }
+}

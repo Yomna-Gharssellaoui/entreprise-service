@@ -1,0 +1,98 @@
+<div class="container-fluid">
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h2 class="mb-0">Équipes</h2>
+    <button type="button" class="btn btn-primary" (click)="resetForm()" [disabled]="!editingId()" *ngIf="canEdit()">
+      Nouvelle équipe
+    </button>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-12 col-lg-8">
+      <div class="card card-elevated">
+        <div class="table-responsive" *ngIf="teams().length; else empty">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>Nom</th>
+                <th>Manager</th>
+                <th *ngIf="isEmployee()">Mon rôle</th>
+                <th>Membres</th>
+                <th class="text-end" *ngIf="canEdit()">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let team of teams()">
+                <td>
+                  <div class="fw-semibold">{{ team.name }}</div>
+                  <div class="text-muted small">{{ team.description || '—' }}</div>
+                </td>
+                <td>
+                  <div>{{ team.manager?.firstName }} {{ team.manager?.lastName || '' }}</div>
+                  <div class="text-muted small">{{ team.manager?.role | roleLabel }}</div>
+                </td>
+                <td *ngIf="isEmployee()">
+                  <ng-container *ngIf="myAssignmentByTeamId().get(team.id) as assignment; else noRole">
+                    <div class="fw-semibold">{{ assignment.responsibility || 'Membre' }}</div>
+                    <div class="text-muted small" *ngIf="assignment.allocation != null">
+                      Charge: {{ (assignment.allocation * 100) | number: '1.0-0' }}%
+                    </div>
+                  </ng-container>
+                  <ng-template #noRole>
+                    —
+                  </ng-template>
+                </td>
+                <td>{{ memberCount(team) }}</td>
+                <td class="text-end" *ngIf="canEdit()">
+                  <div class="btn-group">
+                    <button type="button" class="btn btn-sm btn-outline-secondary" (click)="downloadTeamSheet(team)">
+                      PDF
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-primary" (click)="edit(team)">
+                      Modifier
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-danger" (click)="remove(team)">
+                      Supprimer
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ng-template #empty>
+          <div class="card-body text-muted">Aucune équipe créée.</div>
+        </ng-template>
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-4" *ngIf="canEdit()">
+      <form class="card card-elevated" [formGroup]="form" (ngSubmit)="save()">
+        <div class="card-body">
+          <h5 class="mb-3">{{ editingId() ? 'Modifier' : 'Ajouter' }} une équipe</h5>
+          <div class="row g-2">
+            <div class="col-12">
+              <label class="form-label">Nom</label>
+              <input class="form-control" type="text" formControlName="name" />
+            </div>
+            <div class="col-12">
+              <label class="form-label">Description</label>
+              <textarea class="form-control" formControlName="description" rows="3"></textarea>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Manager</label>
+              <select class="form-select" formControlName="managerId">
+                <option [ngValue]="null">Non défini</option>
+                <option *ngFor="let employee of employees()" [ngValue]="employee.id">
+                  {{ employee.firstName }} {{ employee.lastName }} - {{ employee.role | roleLabel }}
+                </option>
+              </select>
+            </div>
+            <div class="col-12 text-end">
+              <button class="btn btn-primary" type="submit" [disabled]="form.invalid">Enregistrer</button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,73 @@
+<div class="container-fluid">
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h2 class="mb-0">Fournisseurs</h2>
+    <div class="d-flex gap-2">
+      <input class="form-control" placeholder="Rechercher..." [(ngModel)]="search" name="search" />
+      <button class="btn btn-primary" (click)="startCreate()">{{ editingId != null ? 'Nouveau' : 'Ajouter' }}</button>
+    </div>
+  </div>
+
+  <form class="card card-elevated p-3 mb-3" *ngIf="createOpen" (ngSubmit)="save()">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <strong>{{ editingId != null ? 'Modifier' : 'Nouveau' }} fournisseur</strong>
+      <button type="button" class="btn btn-sm btn-outline-secondary" (click)="resetForm()">Fermer</button>
+    </div>
+    <div class="row g-2">
+      <div class="col-12 col-md-3">
+        <label class="form-label">Nom</label>
+        <input class="form-control" [(ngModel)]="form.nom" name="nom" required />
+      </div>
+      <div class="col-12 col-md-3">
+        <label class="form-label">Email</label>
+        <input class="form-control" type="email" [(ngModel)]="form.email" name="email" required />
+      </div>
+      <div class="col-12 col-md-2">
+        <label class="form-label">Téléphone (8 chiffres)</label>
+        <input class="form-control" [(ngModel)]="form.telephone" name="tel" maxlength="8" placeholder="12345678" />
+      </div>
+      <div class="col-12 col-md-4">
+        <label class="form-label">Adresse</label>
+        <input class="form-control" [(ngModel)]="form.adresse" name="adresse" required />
+      </div>
+      <div class="col-12 text-end">
+        <button type="submit" class="btn btn-success">{{ editingId != null ? 'Enregistrer' : 'Créer' }}</button>
+      </div>
+    </div>
+  </form>
+
+  <div class="card card-elevated">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>ID</th>
+            <th>Nom</th>
+            <th>Email</th>
+            <th>Téléphone</th>
+            <th>Adresse</th>
+            <th class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let f of filtered()">
+            <td>{{ f.id }}</td>
+            <td>{{ f.nom }}</td>
+            <td>{{ f.email }}</td>
+            <td>{{ f.telephone }}</td>
+            <td>{{ f.adresse }}</td>
+            <td class="text-end">
+              <div class="btn-group">
+                <button class="btn btn-sm btn-outline-primary" (click)="startEdit(f)" title="Modifier">
+                  <i class="bi bi-pencil"></i>
+                </button>
+                <button class="btn btn-sm btn-outline-danger" (click)="remove(f.id!)" title="Supprimer">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

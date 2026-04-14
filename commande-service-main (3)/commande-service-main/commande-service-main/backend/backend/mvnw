@@ -1,0 +1,17 @@
+done
+#!/bin/sh
+# Minimal Maven Wrapper launcher
+set -e
+
+BASEDIR=$(cd "$(dirname "$0")" && pwd)
+
+JAVA_EXE="java"
+if [ -n "${JAVA_HOME:-}" ]; then
+  JAVA_EXE="$JAVA_HOME/bin/java"
+fi
+
+exec "$JAVA_EXE" \
+  "-Dmaven.multiModuleProjectDirectory=$BASEDIR" \
+  "-Dwrapper.multiModuleProjectDirectory=$BASEDIR" \
+  -cp "$BASEDIR/.mvn/wrapper/maven-wrapper.jar" \
+  org.apache.maven.wrapper.MavenWrapperMain "$@"

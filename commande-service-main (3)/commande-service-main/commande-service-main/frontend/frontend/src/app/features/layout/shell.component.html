@@ -1,0 +1,50 @@
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="dot"></span>
+      <div>
+        <p>Mini-ERP</p>
+        <small>Team Service</small>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a
+        *ngFor="let link of navigation()"
+        routerLinkActive="active"
+        [routerLink]="link.path"
+      >
+        <span class="icon" [attr.data-icon]="link.icon"></span>
+        <span>{{ link.label }}</span>
+      </a>
+    </nav>
+
+    <div class="profile" *ngIf="user() as current">
+      <div class="identity">
+        <p>{{ current.email || current.userId }}</p>
+        <small>{{ current.role | roleLabel }}</small>
+        <small>Tenant · {{ current.tenantId }}</small>
+      </div>
+      <button type="button" (click)="logout()">Déconnexion</button>
+    </div>
+  </aside>
+
+  <section class="workspace">
+    <header class="workspace__header" *ngIf="user() as current">
+      <div>
+        <p class="eyebrow">Vue temps réel</p>
+        <h1>Gestion d'équipe & affectations</h1>
+      </div>
+      <div class="chips">
+        <span class="chip">Tenant: {{ current.tenantId }}</span>
+        <span class="chip" *ngIf="current.email">{{ current.email }}</span>
+      </div>
+    </header>
+
+    <div class="workspace__body">
+      <router-outlet />
+    </div>
+  </section>
+</div>
+
+<app-notification-center />

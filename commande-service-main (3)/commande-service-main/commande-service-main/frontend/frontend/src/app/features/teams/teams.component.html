@@ -1,0 +1,77 @@
+<section class="teams">
+  <article class="panel">
+    <header>
+      <div>
+        <p class="eyebrow">Équipes</p>
+        <h2>Vue d'ensemble</h2>
+      </div>
+      <button type="button" (click)="resetForm()" [disabled]="!editingId()">Nouvelle équipe</button>
+    </header>
+
+    <div class="table-wrapper" *ngIf="teams().length; else empty">
+      <table>
+        <thead>
+          <tr>
+            <th>Nom</th>
+            <th>Manager</th>
+            <th>Membres</th>
+            <th class="actions" *ngIf="canEdit()"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let team of teams()">
+            <td>
+              <strong>{{ team.name }}</strong>
+              <p class="muted">{{ team.description || '—' }}</p>
+            </td>
+            <td>
+              {{ team.manager?.firstName }} {{ team.manager?.lastName || '' }}<br />
+              <small>{{ team.manager?.role | roleLabel }}</small>
+            </td>
+            <td>{{ memberCount(team) }}</td>
+            <td class="actions" *ngIf="canEdit()">
+              <button type="button" (click)="downloadTeamSheet(team)">PDF</button>
+              <button type="button" (click)="edit(team)">Modifier</button>
+              <button type="button" class="danger" (click)="remove(team)">Supprimer</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <ng-template #empty>
+      <p class="empty">Aucune équipe créée.</p>
+    </ng-template>
+  </article>
+
+  <article class="panel" *ngIf="canEdit()">
+    <header>
+      <div>
+        <p class="eyebrow">Formulaire</p>
+        <h2>{{ editingId() ? 'Modifier' : 'Ajouter' }} une équipe</h2>
+      </div>
+    </header>
+
+    <form [formGroup]="form" (ngSubmit)="save()">
+      <label>
+        Nom
+        <input type="text" formControlName="name" />
+      </label>
+      <label>
+        Description
+        <textarea formControlName="description" rows="3"></textarea>
+      </label>
+      <label>
+        Manager
+        <select formControlName="managerId">
+          <option [ngValue]="null">Non défini</option>
+          <option *ngFor="let employee of employees()" [ngValue]="employee.id">
+            {{ employee.firstName }} {{ employee.lastName }} - {{ employee.role | roleLabel }}
+          </option>
+        </select>
+      </label>
+      <div class="form-actions">
+        <button type="submit" [disabled]="form.invalid">Publier</button>
+      </div>
+    </form>
+  </article>
+</section>

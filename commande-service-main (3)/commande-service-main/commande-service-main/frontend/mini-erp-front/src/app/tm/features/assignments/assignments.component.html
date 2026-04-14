@@ -1,0 +1,125 @@
+<div class="container-fluid">
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h2 class="mb-0">Affectations</h2>
+    <div class="btn-group">
+      <button type="button" class="btn btn-outline-secondary" (click)="downloadPlanning()">Planning PDF</button>
+      <button type="button" class="btn btn-outline-secondary" (click)="downloadWorkload()">Charge PDF</button>
+      <button type="button" class="btn btn-outline-secondary" (click)="exportAssignments('excel')">Export Excel</button>
+      <button type="button" class="btn btn-outline-secondary" (click)="exportAssignments('csv')">Export CSV</button>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-12 col-lg-7">
+      <div class="card card-elevated mb-3">
+        <div class="card-body">
+          <form class="row g-2 align-items-end" [formGroup]="filters" (ngSubmit)="applyFilters()">
+            <div class="col-12 col-md-5">
+              <label class="form-label">Équipe</label>
+              <select class="form-select" formControlName="teamId">
+                <option value="">Toutes les équipes</option>
+                <option *ngFor="let team of teams()" [value]="team.id">{{ team.name }}</option>
+              </select>
+            </div>
+            <div class="col-12 col-md-5">
+              <label class="form-label">Employé</label>
+              <select class="form-select" formControlName="employeeId">
+                <option value="">Tous les employés</option>
+                <option *ngFor="let employee of employees()" [value]="employee.id">
+                  {{ employee.firstName }} {{ employee.lastName }}
+                </option>
+              </select>
+            </div>
+            <div class="col-12 col-md-2 d-grid">
+              <button class="btn btn-primary" type="submit">Filtrer</button>
+            </div>
+            <div class="col-12 text-end">
+              <button class="btn btn-light" type="button" (click)="resetFilters()">Réinitialiser</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="card card-elevated">
+        <div class="table-responsive" *ngIf="assignments().length; else empty">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>Équipe</th>
+                <th>Employé</th>
+                <th>Responsabilité</th>
+                <th>Allocation</th>
+                <th>Début</th>
+                <th class="text-end">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let assignment of assignments()">
+                <td class="fw-semibold">{{ assignment.team?.name }}</td>
+                <td>
+                  <div>{{ assignment.employee?.firstName }} {{ assignment.employee?.lastName }}</div>
+                  <div class="text-muted small">{{ assignment.employee?.role | roleLabel }}</div>
+                </td>
+                <td>{{ assignment.responsibility || '—' }}</td>
+                <td>{{ assignment.allocation ? (assignment.allocation * 100 | number : '1.0-0') + '%' : '—' }}</td>
+                <td>{{ assignment.startDate ? (assignment.startDate | date : 'dd/MM') : '—' }}</td>
+                <td class="text-end">
+                  <div class="btn-group">
+                    <button type="button" class="btn btn-sm btn-outline-primary" (click)="edit(assignment)">Modifier</button>
+                    <button type="button" class="btn btn-sm btn-outline-danger" (click)="remove(assignment)">Supprimer</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ng-template #empty>
+          <div class="card-body text-muted">Aucune affectation enregistrée.</div>
+        </ng-template>
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-5">
+      <form class="card card-elevated" [formGroup]="form" (ngSubmit)="save()">
+        <div class="card-body">
+          <h5 class="mb-3">{{ editingId() ? 'Modifier' : 'Nouvelle' }} affectation</h5>
+          <div class="row g-2">
+            <div class="col-12">
+              <label class="form-label">Équipe</label>
+              <select class="form-select" formControlName="teamId">
+                <option *ngFor="let team of teams()" [value]="team.id">{{ team.name }}</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Employé</label>
+              <select class="form-select" formControlName="employeeId">
+                <option *ngFor="let employee of employees()" [value]="employee.id">
+                  {{ employee.firstName }} {{ employee.lastName }}
+                </option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Responsabilité</label>
+              <input class="form-control" type="text" formControlName="responsibility" />
+            </div>
+            <div class="col-12">
+              <label class="form-label">Allocation (0-1)</label>
+              <input class="form-control" type="number" min="0" max="1" step="0.05" formControlName="allocation" />
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label">Date de début</label>
+              <input class="form-control" type="date" formControlName="startDate" />
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label">Date de fin</label>
+              <input class="form-control" type="date" formControlName="endDate" />
+            </div>
+            <div class="col-12 text-end">
+              <button class="btn btn-primary" type="submit" [disabled]="form.invalid">Enregistrer</button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

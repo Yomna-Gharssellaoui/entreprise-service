@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="VcsDirectoryMappings">
+    <mapping directory="$PROJECT_DIR$/commande-service-main/commande-service-main/backend/entreprise-service" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/commande-service-main/commande-service-main/frontend/front/enterprise-management-frontend" vcs="Git" />
+  </component>
+</project>

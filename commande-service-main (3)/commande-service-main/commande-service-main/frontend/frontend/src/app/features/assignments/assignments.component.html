@@ -1,0 +1,113 @@
+<section class="assignments">
+  <article class="panel">
+    <header>
+      <div>
+        <p class="eyebrow">Affectations</p>
+        <h2>Pipeline</h2>
+      </div>
+      <div class="doc-actions">
+        <button type="button" (click)="downloadPlanning()">Planning PDF</button>
+        <button type="button" (click)="downloadWorkload()">Charge PDF</button>
+        <button type="button" (click)="exportAssignments('excel')">Export Excel</button>
+        <button type="button" (click)="exportAssignments('csv')">Export CSV</button>
+      </div>
+      <div class="filters">
+        <form [formGroup]="filters" (ngSubmit)="applyFilters()">
+          <select formControlName="teamId">
+            <option value="">Toutes les équipes</option>
+            <option *ngFor="let team of teams()" [value]="team.id">{{ team.name }}</option>
+          </select>
+          <select formControlName="employeeId">
+            <option value="">Tous les employés</option>
+            <option *ngFor="let employee of employees()" [value]="employee.id">
+              {{ employee.firstName }} {{ employee.lastName }}
+            </option>
+          </select>
+          <button type="submit">Filtrer</button>
+          <button type="button" class="ghost" (click)="resetFilters()">Réinitialiser</button>
+        </form>
+      </div>
+    </header>
+
+    <div class="table-wrapper" *ngIf="assignments().length; else empty">
+      <table>
+        <thead>
+          <tr>
+            <th>Équipe</th>
+            <th>Employé</th>
+            <th>Responsabilité</th>
+            <th>Allocation</th>
+            <th>Début</th>
+            <th class="actions"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let assignment of assignments()">
+            <td>{{ assignment.team?.name }}</td>
+            <td>
+              {{ assignment.employee?.firstName }} {{ assignment.employee?.lastName }}<br />
+              <small>{{ assignment.employee?.role | roleLabel }}</small>
+            </td>
+            <td>{{ assignment.responsibility || '—' }}</td>
+            <td>{{ assignment.allocation ? (assignment.allocation * 100 | number : '1.0-0') + '%' : '—' }}</td>
+            <td>{{ assignment.startDate ? (assignment.startDate | date : 'dd/MM') : '—' }}</td>
+            <td class="actions">
+              <button type="button" (click)="edit(assignment)">Modifier</button>
+              <button type="button" class="danger" (click)="remove(assignment)">Supprimer</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <ng-template #empty>
+      <p class="empty">Aucune affectation enregistrée.</p>
+    </ng-template>
+  </article>
+
+  <article class="panel">
+    <header>
+      <div>
+        <p class="eyebrow">Formulaire</p>
+        <h2>{{ editingId() ? 'Modifier' : 'Nouvelle' }} affectation</h2>
+      </div>
+    </header>
+
+    <form [formGroup]="form" (ngSubmit)="save()">
+      <label>
+        Équipe
+        <select formControlName="teamId">
+          <option *ngFor="let team of teams()" [value]="team.id">{{ team.name }}</option>
+        </select>
+      </label>
+      <label>
+        Employé
+        <select formControlName="employeeId">
+          <option *ngFor="let employee of employees()" [value]="employee.id">
+            {{ employee.firstName }} {{ employee.lastName }}
+          </option>
+        </select>
+      </label>
+      <label>
+        Responsabilité
+        <input type="text" formControlName="responsibility" />
+      </label>
+      <label>
+        Allocation (0-1)
+        <input type="number" min="0" max="1" step="0.05" formControlName="allocation" />
+      </label>
+      <div class="grid">
+        <label>
+          Date de début
+          <input type="date" formControlName="startDate" />
+        </label>
+        <label>
+          Date de fin
+          <input type="date" formControlName="endDate" />
+        </label>
+      </div>
+      <div class="form-actions">
+        <button type="submit" [disabled]="form.invalid">Enregistrer</button>
+      </div>
+    </form>
+  </article>
+</section>
